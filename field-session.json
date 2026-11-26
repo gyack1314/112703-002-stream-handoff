@@ -1,0 +1,87 @@
+{
+  "address": "worker.sock",
+  "response": "echo UTF-8",
+  "drain_ms": 1200,
+  "clients": {
+    "slow": [
+      {
+        "write_hex": "0000000561"
+      },
+      {
+        "write_hex": "62636465"
+      }
+    ],
+    "blocked": [
+      {
+        "write_hex": "00000003726177"
+      },
+      {
+        "read_bytes": 2
+      },
+      {
+        "read_bytes": 8
+      }
+    ],
+    "fresh": [
+      {
+        "write_hex": "000000017a"
+      }
+    ]
+  },
+  "actions": [
+    [
+      0,
+      "send",
+      "slow",
+      0
+    ],
+    [
+      1,
+      "send",
+      "blocked",
+      0
+    ],
+    [
+      2,
+      "read",
+      "blocked",
+      0
+    ],
+    [
+      3,
+      "replace",
+      "v2",
+      "start-fail"
+    ],
+    [
+      4,
+      "replace",
+      "v3",
+      "ready"
+    ],
+    [
+      5,
+      "send",
+      "slow",
+      1
+    ],
+    [
+      5,
+      "read",
+      "blocked",
+      1
+    ],
+    [
+      6,
+      "send",
+      "fresh",
+      0
+    ],
+    [
+      8,
+      "inspect",
+      "v1",
+      "v3"
+    ]
+  ]
+}
